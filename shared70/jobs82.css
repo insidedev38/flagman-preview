@@ -64,3 +64,14 @@
 #hint82,#err82{grid-column:1/-1;font:500 13px/1.45 Manrope;color:#46605b}
 #err82:not(:empty){position:static;color:#9b2717;display:block;opacity:1}
 #err82:empty{display:none}
+
+#careers .fallback81 h2{max-width:14em;text-wrap:balance;font:610 clamp(34px,3.8vw,78px)/1.08 Manrope,sans-serif;letter-spacing:-.05em;word-spacing:.04em}
+#careers .fallback81.empty83{color:var(--ink);background:var(--paper);padding-block:clamp(42px,5vw,100px);gap:6vw}
+#careers .empty83 p{margin:22px 0 28px;color:#365756}
+#careers .empty83 img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;clip-path:polygon(0 0,88% 0,100% 20%,100% 100%,12% 100%,0 80%)}
+#careers .empty83 .send81{background:var(--ink);color:white}
+#careers .empty83 .send81:hover{background:var(--green);color:var(--ink)}
+@media(max-width:740px){
+ #careers .fallback81 h2{font-size:clamp(28px,7.7vw,34px);max-width:12em}
+ #careers .empty83 img{margin-top:32px}
+}
