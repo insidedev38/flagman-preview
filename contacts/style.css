@@ -7,7 +7,7 @@
 .left48 dt{font-size:clamp(13px,1vw,20px);color:#a1bdb7;margin-bottom:.52em;font-weight:510}
 .left48 dd{font-size:clamp(17px,1.36vw,30px);line-height:1.35;letter-spacing:-.025em}
 #news41 .left48 a{transition:color .3s;display:inline-flex;align-items:center;gap:8px}
-#news41 .left48 a:hover,#news41 .mapfoot48 .route48:hover{color:#77f1b3}
+#news41 .left48 a:hover{color:#77f1b3}
 #news41 .left48 .phone48{font:580 clamp(32px,3.04vw,68px)/1.13 Manrope;letter-spacing:-.05em;white-space:nowrap}
 #news41 .left48 .email48{font:520 clamp(21px,1.95vw,44px)/1.26 Manrope;letter-spacing:-.033em}
 .pair48{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
@@ -22,7 +22,7 @@
 .clock48 time{margin-left:.5em;font-variant-numeric:tabular-nums;color:#72efac}
 .hint48{color:#c4d9d4;font-size:clamp(13px,1vw,18px);margin-top:4px}
 #news41 .mapfoot48 .route48{display:inline-flex;justify-content:center;align-items:center;white-space:nowrap;font-size:clamp(14px,1.02vw,21px);font-weight:650;padding:1.15em 2em 1.15em 1.4em;background:#72efac;color:#062728;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%);transition:background .25s}
-#news41 .mapfoot48 .route48:hover{background:#fff}
+#news41 .mapfoot48 .route48:is(:hover,:focus-visible,:active){background:#fff;color:#000}
 @media(max-width:880px){
  .spread48{grid-template-columns:100%;gap:30px}
  .live48{height:clamp(365px,62vw,520px)}
