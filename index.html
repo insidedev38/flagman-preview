@@ -2426,7 +2426,7 @@ body .vg .clients9 .note17 button.vg-cta.action17:is(:hover,:focus-visible){back
  html body .vg .vg-hero .vg-slide .vg-veil{background:linear-gradient(90deg,#001c28cf,#001c2844),linear-gradient(transparent,#001b23bb)}
 }
 </style></head><body data-head="2" data-demo14="2">
-<div class="vg {{ readyCls }}" onPointerMove="{{ onMove }}" onPointerLeave="{{ onLeave }}">
+<div class="vg {{ readyCls }}" data-onpointermove="{{ onMove }}" data-onpointerleave="{{ onLeave }}">
   <div class="vg-c">
     <div class="vg-hw">
       <header class="vg-h {{ hdrCls }}">
@@ -2713,7 +2713,8 @@ function mount(){
    const k=a.name,raw=a.value
    if(!raw.includes('{{'))continue
    node.removeAttribute(k)
-   if(k.startsWith('on'))node.addEventListener(k.slice(2),e=>value(raw)(e))
+   if(k.startsWith('data-onpointer'))node.addEventListener(k.slice(7),e=>value(raw)(e))
+   else if(k.startsWith('on'))node.addEventListener(k.slice(2),e=>value(raw)(e))
    else if(k==='ref')value(raw)(node)
    else if(!k.startsWith('hint-'))bindings.push(()=>{
     const v=interp(raw)
@@ -2834,8 +2835,12 @@ class Component extends DCLogic {
   componentDidMount(){
     this.onScroll=()=>{
       const y=window.scrollY
-      if(y>96&&!this.state.compact)this.setState({compact:true})
-      else if(y<16&&this.state.compact)this.setState({compact:false})
+      const compact=y>96 || (y>=16 && this.state.compact)
+      if(compact===this.state.compact)return
+      this.state.compact=compact
+      const header=document.querySelector('header.vg-h')
+      header.classList.toggle('is-compact',compact)
+      header.classList.toggle('is-solid',compact||this.state.mega)
     }
     document.addEventListener('scroll',this.onScroll,{passive:true})
     this.fine=matchMedia('(hover:hover) and (pointer:fine)').matches
@@ -3974,25 +3979,33 @@ document.querySelectorAll(panels).forEach(el=>{
  el.setAttribute('data-lenis-prevent','')
  observer.observe(el,{attributes:true,attributeFilter:['class','open']})
 })
-function raf(time){
- lenis.raf(time)
+// Run the interpolation loop only while scrolling.
+function wake(){
+ if(!lenis||frame||lenis.isStopped)return
+ lenis.time=performance.now()
  frame=requestAnimationFrame(raf)
+}
+function raf(time){
+ frame=0
+ lenis.raf(Math.max(lenis.time,time))
+ if(lenis.isScrolling==='smooth')frame=requestAnimationFrame(raf)
 }
 function setup(){
  cancelAnimationFrame(frame)
+ frame=0
  lenis?.destroy()
  window.__lenis=lenis=null
  if(reduce.matches||touch.matches||typeof globalThis.Lenis!=='function')return
  lenis=new globalThis.Lenis({
-		duration: 1.2,
+		duration: /YaBrowser\//.test(navigator.userAgent) ? .48 : 1.2,
 		easing: (t) => 1 - Math.pow(1 - t, 3),
 		smoothWheel: true,
 		wheelMultiplier: 1.2,
 		virtualScroll: (d) => Math.abs(d.deltaY) >= Math.abs(d.deltaX),
 	})
  window.__lenis=lenis
+ lenis.on('virtual-scroll',wake)
  sync()
- frame=requestAnimationFrame(raf)
 }
 reduce.addEventListener('change',setup)
 touch.addEventListener('change',setup)
@@ -4000,6 +4013,7 @@ setup()
 window.glide36=(target,offset=0)=>{
  sync()
  if(lenis){
+  if(!lenis.isStopped)wake()
   if(!lenis.isStopped)lenis.scrollTo(target,{offset:-offset,duration:1.4,easing:x=>1-Math.pow(1-x,4)})
  }else{
   const top=typeof target==='number'?target:target.getBoundingClientRect().top+scrollY
