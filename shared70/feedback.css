@@ -1,0 +1,48 @@
+#delivery80{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:clamp(24px,4vw,48px);border:0;border-radius:0;width:min(528px,92vw);max-width:92vw;max-height:92dvh;background:linear-gradient(128deg,#041f22 19%,#042725ce 100%),url(29c49da60ecd37ac.webp) center/cover;color:#f5fbf8;font:500 16px/1.55 Manrope,sans-serif;clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),calc(100% - 32px) 100%,0 100%);overscroll-behavior:contain}
+#delivery80::backdrop{background:#00191cdc}
+#delivery80,#delivery80 *{cursor:auto!important}
+#delivery80 :is(a,button),#delivery80 button *{cursor:pointer!important}
+#delivery80 .failureHead{display:flex;align-items:center;gap:12px;letter-spacing:.1em;font:600 19px Jost,Manrope,sans-serif}
+#delivery80 img{width:44px}
+#delivery80 button,#jobs80 #resume80{font:700 16px Manrope,sans-serif;border:0;display:inline-flex;align-items:center;justify-content:center;transition:background .22s,color .22s}
+#delivery80 .dismiss{position:absolute;top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff50;background:transparent;color:inherit;padding:0}
+#delivery80 .dismiss:hover{color:#75efaf}
+#delivery80 h2{color:inherit;font:650 clamp(25px,6.6vw,42px)/1.08 Manrope,sans-serif;letter-spacing:-.045em;margin:32px 0 16px}
+#delivery80 p{margin:0;color:#ccdedb;font-size:clamp(14px,3vw,16px)}
+#delivery80 .retry,#jobs80 #resume80{margin-top:26px;background:#76efaf;color:#06272a;clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);gap:20px;padding:17px 22px;text-decoration:none}
+#delivery80 .retry:hover,#jobs80 #resume80:hover{background:#fff;color:#06272a}
+#delivery80 .ways{display:grid;gap:6px;border-top:1px solid #ffffff38;margin-top:30px;padding-top:20px}
+#delivery80 a{width:fit-content;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+#delivery80 .call{font-size:clamp(20px,5vw,27px);font-weight:650}
+#delivery80 a:hover{color:#76efaf}
+@media(max-width:450px){#delivery80 .retry{font-size:14px;padding:16px;width:100%;gap:10px}}
+@media(prefers-reduced-motion:no-preference){#delivery80[open]{animation:show80 .32s ease-out}@keyframes show80{from{opacity:0;translate:0 12px}}}
+#jobs80{color:white;background:#042427;font:500 17px/1.6 Manrope,sans-serif}
+#jobs80 .jobHero{padding:clamp(170px,14vw,270px) var(--edge) 7vw;background:linear-gradient(90deg,#021f23ef,transparent 95%),linear-gradient(0deg,#03222488,transparent),url(../services/green.webp) center 40%/cover}
+#jobs80 nav{display:flex;gap:14px;font-size:14px;align-items:center}
+#jobs80 nav a,#jobs80 .email80{color:#88efbe;text-decoration:none}
+#jobs80 a:hover{color:white}
+#jobs80 h1{font:650 clamp(50px,8vw,156px)/1 Manrope,sans-serif;letter-spacing:-.055em;margin:6vw 0 24px}
+#jobs80 p{max-width:37em;margin:0}
+#jobs80 .jobHero p{max-width:26em;font-size:clamp(17px,1.52vw,28px)}
+#jobs80 .apply80{padding:6vw var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:8vw;background:linear-gradient(115deg,#093736,#042427)}
+#jobs80 h2{font:620 clamp(32px,3.8vw,76px)/1.08 Manrope,sans-serif;letter-spacing:-.045em;margin:0 0 22px}
+#jobs80 .apply80 p{color:#c4d7d4}
+#jobs80 label{display:block;color:#a6c8c0}
+#jobs80 select{cursor:pointer;display:block;width:100%;border:0;border-bottom:1px solid #77efb0;border-radius:0;background:transparent;color:white;font:600 clamp(17px,1.7vw,32px) Manrope,sans-serif;padding:14px 0;margin-bottom:4px}
+#jobs80 option{color:#042427;background:white}
+#jobs80 .email80{display:block;margin-top:22px;width:fit-content}
+#jobs80 .apply80 small{display:block;margin-top:16px;color:#c4d7d4;font-size:14px}
+#jobs80 .apply80>div{min-width:0}
+@media(max-width:850px){#jobs80 .jobHero{padding:115px 5vw 52px;background-position:67% center}#jobs80 h1{margin-top:100px}#jobs80 .apply80{grid-template-columns:1fr;padding:44px 5vw;gap:32px}}
+@media(min-width:1024px) and (max-width:1180px),(min-width:1301px){
+ body[data-head="2"] .vg .vg-h.is-compact{--button20:clamp(147px,11.4vw,220px)}
+ body[data-head="2"] .vg .vg-h.is-compact .vg-top .vg-cta .vg-roll{display:none}
+ body[data-head="2"] .vg .vg-h.is-compact .vg-top .vg-cta .short20{display:inline}
+}
+@media(min-width:1024px) and (max-width:1100px){
+ body[data-head="2"] .vg .vg-h.is-compact .vg-nl{font-size:11.2px;letter-spacing:-.025em}
+}
+@media(min-width:1301px) and (max-width:1450px){
+ body[data-head="2"] .vg .vg-h.is-compact .vg-nl{font-size:.92vw}
+}

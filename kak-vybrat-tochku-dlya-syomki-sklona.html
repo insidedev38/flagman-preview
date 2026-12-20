@@ -1,8 +1,23 @@
-<!doctype html><html lang="ru" data-face="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как выбрать точку для съёмки склона — Флагман</title><meta name="description" content="В тумане и на сложном рельефе особенно важно заранее решить, откуда будут видны ключевые участки трассы.">
+<!doctype html><html lang="ru" data-face="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как выбрать точку для съёмки склона — Флагман</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Флагман">
+<meta property="og:title" content="Как выбрать точку для съёмки склона — Флагман">
+<meta property="og:description" content="В тумане и на сложном рельефе особенно важно заранее решить, откуда будут видны ключевые участки трассы.">
+<meta property="og:url" content="https://insidedev38.github.io/flagman-preview/kak-vybrat-tochku-dlya-syomki-sklona.html">
+<meta property="og:image" content="https://insidedev38.github.io/flagman-preview/shared70/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Флагман — инженерные изыскания. Геодезический прибор над речной долиной.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="shared70/icon32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="shared70/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="shared70/icon180.png"><meta name="description" content="В тумане и на сложном рельефе особенно важно заранее решить, откуда будут видны ключевые участки трассы.">
 
 
 
-<link rel="stylesheet" href="news-assets/news.css"><script defer src="contacts/common.js"></script><link rel="stylesheet" href="news-assets/baikal.css"><script defer src="news-assets/baikal.js"></script></head><body data-head="2" data-demo14="2">
+<link rel="stylesheet" href="news-assets/news.css"><script defer src="contacts/common.js"></script><link rel="stylesheet" href="news-assets/baikal.css"><script defer src="news-assets/baikal.js"></script><link rel="stylesheet" href="shared70/feedback.css"><script defer src="shared70/feedback.js"></script></head><body data-head="2" data-demo14="2">
 <div class="vg {{ readyCls }}" data-onpointermove="{{ onMove }}" data-onpointerleave="{{ onLeave }}">
   <div class="vg-c">
     <div class="vg-hw">
@@ -46,7 +61,7 @@
             <a class="vg-nl" href="#"><sup>02</sup><span class="vg-roll"><span data-t="О компании">О компании</span></span></a>
             <a class="vg-nl" href="#"><sup>03</sup><span class="vg-roll"><span data-t="Новости">Новости</span></span></a>
             <a class="vg-nl" href="#"><sup>04</sup><span class="vg-roll"><span data-t="Разрешительные документы">Разрешительные документы</span></span></a>
-            <a class="vg-nl" href="#"><sup>05</sup><span class="vg-roll"><span data-t="Контакты">Контакты</span></span></a>
+            <a class="vg-nl" href="vacancies.html"><sup>05</sup><span class="vg-roll"><span data-t="Вакансии">Вакансии</span></span></a><a class="vg-nl" href="#"><sup>06</sup><span class="vg-roll"><span data-t="Контакты">Контакты</span></span></a>
           </div>
         </nav>
       </header>
@@ -115,7 +130,7 @@
       <div class="vg-mm-i"><a class="vg-mm-l" href="#"><sup>02</sup><span>О компании</span></a></div>
       <div class="vg-mm-i"><a class="vg-mm-l" href="#"><sup>03</sup><span>Новости</span></a></div>
       <div class="vg-mm-i"><a class="vg-mm-l" href="#"><sup>04</sup><span>Разрешительные документы</span></a></div>
-      <div class="vg-mm-i"><a class="vg-mm-l" href="#"><sup>05</sup><span>Контакты</span></a></div>
+      <div class="vg-mm-i"><a class="vg-mm-l" href="vacancies.html"><sup>05</sup><span>Вакансии</span></a></div><div class="vg-mm-i"><a class="vg-mm-l" href="#"><sup>06</sup><span>Контакты</span></a></div>
     </nav>
     <div class="vg-mm-foot">
       <div class="vg-mm-row">
@@ -442,8 +457,8 @@ const dialog=$('#info')
 function info(t,desc){$('#info h2').textContent=t;$('#info div').textContent=desc;dialog.showModal()}
 $('#info button').onclick=()=>dialog.close()
 $('.sign').append($('.vg-logo,.vh-logo').cloneNode(true))
-const names=['Услуги компании','О компании','Новости','Разрешительные документы','Контакты']
-names.forEach(n=>{const a=document.createElement('a');a.textContent=n;a.href='#';$('footer nav').append(a)})
+const names=['Услуги компании','О компании','Новости','Разрешительные документы','Вакансии','Контакты']
+names.forEach(n=>{const a=document.createElement('a');a.textContent=n;a.href=n==='Вакансии'?'vacancies.html':'#';$('footer nav').append(a)})
 for(const m of ['Telegram','Max']){
  const icon=m==='Telegram'?'M2 11L22 3L18 21L11 16L7 19L8 14L18 6L6 13Z':'M3 21L4 16A10 10 0 1 1 9 21L8 17A6 6 0 1 0 6 13L7 18Z'
  const content='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'+m
@@ -480,7 +495,12 @@ all('form.lead').forEach(f=>{
  e.preventDefault()
  const bad=inputs.filter(el=>!check(el))
  if(bad.length)return bad[0].focus()
- if(website.value||location.hash==='#error'){status.textContent='Не удалось отправить заявку. Повторите попытку или позвоните +7 (914) 938-15-99.';return}
+ if(website.value || (location.hash==='#error' && !f.dataset.tried80)){
+   f.dataset.tried80='1'
+   f.dispatchEvent(new CustomEvent('delivery-error',{bubbles:true}))
+   return
+ }
+ delete f.dataset.tried80
  f.dispatchEvent(new CustomEvent('preview-accepted',{bubbles:true}))
  }
 })
