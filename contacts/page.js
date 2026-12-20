@@ -80,10 +80,13 @@ popup.querySelector('button').onclick=()=>{toggle(false);pin.focus({preventScrol
 document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target)&&!pin.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden){toggle(false);pin.focus({preventScroll:true})}})
 const minZoom=13.7,maxZoom=18
+const touchMap=matchMedia('(pointer:coarse)').matches
 function start(){
  const features=groups.flatMap(([k,,width],i)=>grouped[i].map(([,,path])=>({type:'Feature',properties:{kind:k},geometry:{type:width?'LineString':'Polygon',coordinates:width?path:[path]}})))
  const layers=groups.map(([k,color,width])=>({id:k,type:width?'line':'fill',source:'local',filter:['==','kind',k],paint:width?{'line-color':color,'line-width':['interpolate',['exponential',1.55],['zoom'],14,width*.45,18,width*2.35]}:{'fill-color':color,'fill-outline-color':k==='building'?'#598986':color}}))
- const gl=new maplibregl.Map({container:host,center:anchor,zoom:homeZoom(),minZoom,maxZoom,maxBounds:[[103.821,52.47],[103.876,52.503]],dragRotate:false,pitchWithRotate:false,touchPitch:false,scrollZoom:false,attributionControl:false,renderWorldCopies:false,style:{version:8,sources:{local:{type:'geojson',data:{type:'FeatureCollection',features}}},layers:[{id:'base',type:'background',paint:{'background-color':'#0e3639'}},...layers]}})
+ const gl=new maplibregl.Map({container:host,cooperativeGestures:touchMap,
+ locale:{'CooperativeGesturesHandler.MobileHelpText':'Перемещайте карту двумя пальцами'},
+ center:anchor,zoom:homeZoom(),minZoom,maxZoom,maxBounds:[[103.821,52.47],[103.876,52.503]],dragRotate:false,pitchWithRotate:false,touchPitch:false,scrollZoom:false,attributionControl:false,renderWorldCopies:false,style:{version:8,sources:{local:{type:'geojson',data:{type:'FeatureCollection',features}}},layers:[{id:'base',type:'background',paint:{'background-color':'#0e3639'}},...layers]}})
  gl.touchZoomRotate.disableRotation()
  const draw=()=>render(p=>gl.project(p),gl.getZoom())
  gl.on('move',draw);gl.on('resize',draw);gl.on('load',draw);draw()
@@ -108,12 +111,25 @@ function fallback(){
  const change=d=>{zoom=Math.min(maxZoom,Math.max(minZoom,zoom+d));draw()}
  plus.onclick=()=>change(1);minus.onclick=()=>change(-1)
  reset.onclick=()=>{center=anchor.slice();zoom=homeZoom();draw()}
- flat.onclick=()=>{enabled=true;flat.setAttribute('data-lenis-prevent-wheel','');flat.style.touchAction='none'}
+ flat.onclick=()=>{if(touchMap)return;enabled=true;flat.setAttribute('data-lenis-prevent-wheel','');flat.style.touchAction='none'}
  flat.onmouseleave=()=>{enabled=false;flat.removeAttribute('data-lenis-prevent-wheel')}
  flat.onwheel=e=>{if(enabled){e.preventDefault();change(-Math.sign(e.deltaY)*.25)}}
- flat.onpointerdown=e=>{flat.setPointerCapture(e.pointerId);drag=e}
+ flat.onpointerdown=e=>{if(e.pointerType==="touch")return;flat.setPointerCapture(e.pointerId);drag=e}
  flat.onpointermove=e=>{if(drag){center[0]-=(e.clientX-drag.clientX)/scale();center[1]+=(e.clientY-drag.clientY)/scale()*cos;drag=e;draw()}}
  flat.onlostpointercapture=()=>drag=null
+ let pair=null
+ const midpoint=e=>e.touches.length===2?[(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2]:null
+ flat.addEventListener('touchstart',e=>{pair=midpoint(e)},{passive:true})
+ flat.addEventListener('touchmove',e=>{
+  const next=midpoint(e)
+  if(!next||!pair)return
+  if(e.cancelable)e.preventDefault()
+  center[0]-=(next[0]-pair[0])/scale()
+  center[1]+=(next[1]-pair[1])/scale()*cos
+  pair=next
+  draw()
+ },{passive:false})
+ for(const event of ['touchend','touchcancel'])flat.addEventListener(event,()=>{pair=null},{passive:true})
  new ResizeObserver(draw).observe(host);draw()
 }
 const credit=q('.credit50'),infoButton=credit.querySelector('button')

@@ -2425,7 +2425,7 @@ body .vg .clients9 .note17 button.vg-cta.action17:is(:hover,:focus-visible){back
  html body .vg .vg-hero .seq13 b{font-size:30px}
  html body .vg .vg-hero .vg-slide .vg-veil{background:linear-gradient(90deg,#001c28cf,#001c2844),linear-gradient(transparent,#001b23bb)}
 }
-</style></head><body data-head="2" data-demo14="2">
+</style><style>#projects .picture button{padding:0}#projects .picture button svg{display:block;position:absolute;inset:0;margin:auto;pointer-events:none}@media(any-pointer:coarse){#projects .field.grip{touch-action:pan-y}}</style></head><body data-head="2" data-demo14="2">
 <div class="vg {{ readyCls }}" data-onpointermove="{{ onMove }}" data-onpointerleave="{{ onLeave }}">
   <div class="vg-c">
     <div class="vg-hw">
@@ -2556,7 +2556,7 @@ body .vg .clients9 .note17 button.vg-cta.action17:is(:hover,:focus-visible){back
 <div class="mast"><div class="chapter">География работ</div><h2>Реализованные<br>проекты</h2></div>
 <svg class="thread" aria-hidden="true"><path fill="none" stroke="currentColor"/></svg>
 <aside class="folio" aria-live="polite" hidden>
-<div class="picture"><div class="shot5"></div><span class="coords5"></span><button aria-label="Закрыть проект">×</button></div>
+<div class="picture"><div class="shot5"></div><span class="coords5"></span><button type="button" aria-label="Закрыть проект"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3L13 13M13 3L3 13"/></svg></button></div>
 <div class="legend"><div class="where5"><span class="place4"></span><span class="serial"></span></div><h3></h3></div>
 <div class="steps5"><span class="ordinal5"></span><div class="meter5"></div><div class="steppers"><button aria-label="Предыдущий проект"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" width="23" height="23" aria-hidden="true"><path d="M15.5 4.5L8 12l7.5 7.5"/></svg></button><button aria-label="Следующий проект"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" width="23" height="23" aria-hidden="true"><path d="M8.5 4.5L16 12l-7.5 7.5"/></svg></button></div></div></aside>
 <div class="rose" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="currentColor" fill="none" stroke-width="4" stroke-dasharray=".9 3.708"/><circle cx="50" cy="50" r="39" stroke="currentColor" fill="none"/><path d="M50 18L59 53L50 49L41 53Z" fill="currentColor"/><path d="M50 82L59 53L50 49L41 53Z" fill="none" stroke="currentColor"/></svg></div>
@@ -3118,7 +3118,12 @@ let hadDrag=false;field.onpointerdown=e=>{hadDrag=false;
  if(e.target.closest('button,.folio')||z<=1)return
  cancelAnimationFrame(moving);drag=[x,y,e.clientX,e.clientY];field.setPointerCapture(e.pointerId)
 }
-field.onpointermove=e=>{if(!drag)return;if(Math.hypot(e.clientX-drag[2],e.clientY-drag[3])>5)hadDrag=true;x=drag[0]+e.clientX-drag[2];y=drag[1]+e.clientY-drag[3];draw()}
+field.onpointermove=e=>{if(!drag)return;
+ if(e.pointerType==='touch'&&!hadDrag){
+  const dx=Math.abs(e.clientX-drag[2]),dy=Math.abs(e.clientY-drag[3])
+  if(dx<8||dx<dy)return
+ }
+ if(Math.hypot(e.clientX-drag[2],e.clientY-drag[3])>5)hadDrag=true;x=drag[0]+e.clientX-drag[2];y=drag[1]+e.clientY-drag[3];draw()}
 field.onpointerup=field.onpointercancel=()=>drag=null
 layout();if(!mob)show(3,true)
 new ResizeObserver(()=>{if(field.clientWidth!==w||field.clientHeight!==h){const focused=z>1.01;layout();if(focused&&selected>=0)fly(2.4,selected)}}).observe(field)
