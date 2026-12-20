@@ -1,0 +1,51 @@
+#news41.docs44 h1{font-size:clamp(64px,6.45vw,145px);line-height:1.02}
+.waves44{position:absolute;inset:0 0 0 auto;width:61%;height:100%;color:#70edb0;opacity:.38;z-index:-1;mask-image:linear-gradient(115deg,transparent 11%,black 68%,transparent)}
+.shelf44{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(44px,4vw,82px) clamp(18px,1.8vw,40px);margin:-10vw var(--edge) 0;position:relative;padding-bottom:7vw}
+.doc44{display:flex;flex-direction:column;min-width:0}
+#news41 .paper44{position:relative;display:grid;place-items:center;aspect-ratio:1.14;width:100%;background:linear-gradient(135deg,#e8eee8,#ceded8);clip-path:polygon(0 0,93% 0,100% 8%,100% 100%,0 100%);overflow:hidden}
+.paper44 img{position:absolute;height:80%!important;width:auto!important;box-shadow:0 14px 22px -9px #0e332d59,0 1px 3px #072f351c;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.paper44 span,.paper44 small{position:absolute;font-size:clamp(11px,.86vw,17px);font-weight:650;color:#42625b}
+.paper44 span{top:6%;left:5%}.paper44 small{bottom:6%;right:5%}
+#news41 .doc44 h2{font:630 clamp(19px,1.46vw,32px)/1.21 Manrope;letter-spacing:-.036em;margin:1.1em 0 .45em;text-wrap:pretty}
+#news41 .doc44 p{font-size:.87em;color:#52706a}
+.actions44,.tools44,.top44,.turn44,.zoom44{display:flex;align-items:center}
+.actions44{margin-top:auto;padding-top:1em;justify-content:space-between}
+#news41 .view44,#news41 .save44{display:inline-flex;align-items:center;gap:.45em;font-size:clamp(14px,1.04vw,21px);font-weight:650;min-height:44px;transition:background .28s,color .28s}
+#news41 .view44{background:#72efac;padding:.86em 1.65em .86em 1.2em;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%)}
+#news41 .save44{color:#174a41}
+#news41 .save44:hover{color:#008558}
+#news41 .view44:is(:hover,:focus-visible){color:white;background:#062b2b}
+#news41 .paper44:focus-visible{outline-offset:-4px}
+#viewer44{border:none;margin:auto;padding:0;width:min(940px,94vw);height:92vh;height:92dvh;max-height:none;max-width:none;background:#f7f9f4;color:#082e2d;overscroll-behavior:contain}
+#viewer44::backdrop{background:#00191ce3}
+.panel44{display:grid;height:100%;grid-template-rows:auto minmax(0,1fr) auto}
+.top44,.tools44{padding:12px 24px;gap:14px;justify-content:space-between}
+#news41 .top44 h2{font:630 clamp(17px,1.55vw,25px)/1.25 Manrope;letter-spacing:-.035em}
+#news41 #viewer44 button{width:44px;height:44px;flex:none;display:grid;place-items:center;font:28px/1 Arial;border:1px solid #becfc8;border-radius:50%;transition:background .2s}
+#news41 #viewer44 button:hover:enabled{background:#72efac}
+#viewer44 button:disabled{opacity:.34}
+.turn44,.zoom44{gap:9px}
+.turn44 span{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.turn44[hidden]{display:none}
+.canvas44{overflow:auto;background:#d9e4df;overscroll-behavior:contain}
+#news41 .canvas44 img{width:auto;height:var(--height,100%);max-width:100%;object-fit:contain;margin:auto}
+#news41 .canvas44.enlarged img{max-width:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.doc44:hover img{transform:translateY(-2%) scale(1.055)}}
+@media(max-width:1190px){.shelf44{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:910px){.shelf44{grid-template-columns:repeat(2,minmax(0,1fr))}#news41.docs44 h1{font-size:8vw}}
+@media(max-width:680px){
+ .shelf44{margin-top:-16vw;padding-bottom:58px;gap:38px 16px}
+ #news41.docs44 h1{font-size:9.2vw}
+ .waves44{width:46%;opacity:.23}
+ #viewer44{width:100%;height:100%;height:100dvh}
+ .top44,.tools44{padding:10px 12px;gap:5px}
+ .tools44{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .turn44,.zoom44{gap:4px}.turn44 span{min-width:42px}
+ #news41 #viewer44 button{width:40px;height:40px}
+ #news41 #viewer44 .save44{gap:3px}
+}
+@media(max-width:560px){.shelf44{grid-template-columns:1fr}#news41 .doc44 h2{font-size:22px}.paper44 span,.paper44 small{font-size:13px}}
+@media(max-width:365px){#news41 #viewer44 .save44{font-size:0;width:40px;justify-content:center}}
+.canvas44:not(.enlarged){display:flex;align-items:center}
+html:has(#viewer44[open]){overflow:hidden}
+@media(min-width:561px){.shelf44{grid-auto-rows:1fr}}

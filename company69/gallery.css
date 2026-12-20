@@ -1,0 +1,19 @@
+.field69{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.controls69{display:flex;align-items:center;gap:10px}
+#company40 .controls69 button{display:grid;place-items:center;width:clamp(46px,4vw,70px);aspect-ratio:1;border:1px solid #ffffff66;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);background:linear-gradient(135deg,transparent 88%,#ffffff66 88% 90%,transparent 90%);transition:color .25s,background-color .25s}
+#company40 .controls69 button:is(:hover,:focus-visible){color:#062428;background-color:#7cf2b2}
+.controls69 svg{width:45%;transition:transform .35s}
+.controls69 button:hover svg{transform:translateX(var(--dx,3px))}
+.controls69 output{font-variant-numeric:tabular-nums;margin-right:12px;white-space:nowrap;color:#c9ded8;font-size:16px}
+#company40 .field69 h2{margin:0}
+#company69{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+#company69::-webkit-scrollbar{display:none}
+#company69 figure{flex:0 0 calc((100% - 4.8vw)/3.27);min-width:0;padding:0;scroll-snap-align:start}
+#company69 .zoom40{clip-path:polygon(0 0,92% 0,100% 6.4%,100% 100%,0 100%)}
+#company69 .zoom40:focus-visible{outline-offset:-6px}
+#company69 img{position:absolute;inset:0}
+#company69 .zoom40:after{border-radius:0;clip-path:polygon(0 0,100% 0,100% 76%,76% 100%,0 100%);border:none;background-color:#062428cc}
+#company69 .zoom40:hover:after{background-color:#7cf2b2}
+@media(max-width:900px){#company69 figure{flex-basis:calc((100% - 3.2vw)/2.25)}}
+@media(max-width:760px){#company69{margin-top:24px;padding-right:0}#company69 figure{flex-basis:77vw}.field69{gap:24px}.controls69{width:100%}.controls69 output{margin-right:auto}}
+@media(min-width:761px){#company69{margin-right:calc(-1 * var(--edge))}}

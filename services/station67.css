@@ -1,0 +1,32 @@
+.geodesy66 .rig67{isolation:isolate;mix-blend-mode:screen;overflow:hidden}
+.rig67 .ground67{mask-image:linear-gradient(to right,transparent 11%,black 46%);stroke-width:1}
+.rig67 .field66{opacity:.78}
+.station67{position:absolute;left:64.33333%;top:9.42857%;width:27.33333%;height:70.28571%;background:url(station67.webp) center/100% 100% no-repeat;opacity:.73;filter:hue-rotate(26deg);mask-image:linear-gradient(black 74%,transparent)}
+.line67{position:absolute;left:42.5%;top:52%;height:0;width:30.337%;transform-origin:0 0;transform:rotate(-26.425deg);color:#abebd6;font:550 clamp(11px,.94vw,21px)/1.2 Manrope,sans-serif;letter-spacing:.04em}
+.line67 span{position:absolute;left:50%;bottom:.74em;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pulse67,.glass67,.prism67{position:absolute;pointer-events:none;border-radius:50%;background:#c9fff1;box-shadow:0 0 5px 1px #98ffd9,0 0 15px 4px #50ffa499}
+.glass67,.prism67{width:5px;height:5px;margin:-2.5px;opacity:.75}
+.glass67{top:28.85714%;left:69.66667%}
+.prism67{top:52%;left:42.5%}
+.pulse67{left:0;top:-1px;width:10%;height:2px;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .moving66 .pulse67{animation:measure67 6.8s linear infinite}
+ .moving66 .prism67{animation:glow67 6.8s ease-out 1.65s infinite}
+ .moving66 .glass67{animation:glow67 6.8s ease-out infinite}
+ .moving66 .line67 span{animation:read67 6.8s ease infinite}
+ @keyframes measure67{
+  0%,3%{transform:translateX(900%);opacity:0}
+  6%,23%{opacity:1}
+  26%,32%{transform:translateX(0);opacity:0}
+  35%,52%{opacity:1}
+  55%,100%{transform:translateX(900%);opacity:0}
+ }
+ @keyframes glow67{0%,20%,100%{opacity:.55;transform:scale(1)}5%{opacity:1;transform:scale(1.7)}}
+ @keyframes read67{0%,48%,94%,100%{opacity:.68}56%,75%{opacity:1;color:#e8fff3;text-shadow:0 0 9px #67ffb5}}
+}
+@media(min-width:761px) and (max-width:1023px){.geodesy66 .rig67{bottom:0;right:-3vw}}
+@media(max-width:760px){
+ #news41.geodesy66:has(.rig67) .mast41{padding-bottom:calc(70vw + 42px)}
+ .geodesy66 .rig67{bottom:-6vw;right:-5vw}
+ .line67{font-size:11px}
+}
